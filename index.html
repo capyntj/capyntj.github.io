@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b10">
 <title>capyntj</title>
 
 <style>
@@ -11,6 +12,11 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+:root {
+    --white: #fff;
+    --muted: #c4d0d9;
 }
 
 body {
@@ -21,19 +27,22 @@ body {
     overflow: hidden;
     background:
         linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
-        url("https://w.wallhaven.cc/full/45/wallhaven-45mw80.jpg") center center / cover no-repeat fixed;;
-    color: white;
+        url("https://w.wallhaven.cc/full/45/wallhaven-45mw80.jpg")
+        center center / cover no-repeat fixed;
+    color: var(--white);
     font-family: Arial, sans-serif;
 }
 
+/* Camada escura */
 .shade {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.38);
+    background: rgba(0,0,0,.25);
     z-index: 0;
+    pointer-events: none;
 }
 
-/* Neve caindo */
+/* Neve */
 .snow {
     position: fixed;
     inset: -100px 0 0;
@@ -62,6 +71,45 @@ body {
     to { background-position: 100px 600px; }
 }
 
+/* Brilho que acompanha o cursor */
+.cursor-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(
+        circle,
+        rgba(210,230,255,.10) 0%,
+        rgba(210,230,255,.035) 40%,
+        transparent 70%
+    );
+    transform: translate(-50%, -50%);
+    left: 50%;
+    top: 50%;
+    transition: opacity .3s;
+}
+
+/* Partículas do cursor */
+.cursor-particle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.8);
+    pointer-events: none;
+    z-index: 6;
+    animation: particleFade .7s ease-out forwards;
+}
+
+@keyframes particleFade {
+    to {
+        opacity: 0;
+        transform: translateY(-20px) scale(0);
+    }
+}
+
 /* Perfil */
 .profile {
     position: relative;
@@ -72,6 +120,25 @@ body {
     border: 1px solid rgba(255,255,255,.12);
     border-radius: 20px;
     backdrop-filter: blur(8px);
+    animation: profileEnter .8s ease both;
+    box-shadow: 0 15px 50px rgba(0,0,0,.2);
+    transition: border-color .3s, background .3s;
+}
+
+.profile:hover {
+    border-color: rgba(255,255,255,.25);
+    background: rgba(0,0,0,.34);
+}
+
+@keyframes profileEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .avatar {
@@ -81,6 +148,12 @@ body {
     object-fit: cover;
     border: 2px solid rgba(255,255,255,.5);
     margin-bottom: 20px;
+    transition: transform .4s, border-color .4s;
+}
+
+.avatar:hover {
+    transform: scale(1.07);
+    border-color: white;
 }
 
 h1 {
@@ -89,7 +162,7 @@ h1 {
 }
 
 .description {
-    color: #c4d0d9;
+    color: var(--muted);
     font-size: 14px;
     margin-top: 10px;
 }
@@ -116,6 +189,7 @@ h1 {
 .socials a:hover {
     transform: translateY(-4px);
     background: rgba(255,255,255,.15);
+    border-color: rgba(255,255,255,.5);
 }
 
 .socials img {
@@ -128,18 +202,102 @@ footer {
     font-size: 11px;
     margin-top: 35px;
 }
+
+/* Player */
+.music-player {
+    position: fixed;
+    z-index: 10;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(0,0,0,.55);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+}
+
+.music-button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.music-button:hover {
+    background: rgba(255,255,255,.25);
+    transform: scale(1.08);
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.music-title {
+    font-size: 12px;
+    color: white;
+}
+
+.music-status {
+    font-size: 10px;
+    color: #aebdca;
+}
+
+.music-volume {
+    width: 65px;
+    accent-color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .music-player {
+        bottom: 14px;
+        right: 14px;
+        padding: 9px 12px;
+    }
+
+    .music-volume {
+        width: 45px;
+    }
+
+    .profile {
+        padding: 25px;
+        max-width: calc(100% - 30px);
+    }
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+    .cursor-glow {
+        display: none;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<div class="landscape">
-    <div class="mountain"></div>
-</div>
-
 <div class="shade"></div>
 <div class="snow"></div>
 <div class="snow second"></div>
+
+<div class="cursor-glow" id="cursorGlow"></div>
 
 <main class="profile">
 
@@ -175,6 +333,105 @@ footer {
     <footer>capy</footer>
 
 </main>
+
+<!-- Player de música -->
+<div class="music-player">
+
+    <button class="music-button" id="musicButton"
+            aria-label="Reproduzir música">▶</button>
+
+    <div class="music-info">
+        <span class="music-title">Background music</span>
+        <span class="music-status" id="musicStatus">Paused</span>
+    </div>
+
+    <input class="music-volume"
+           id="musicVolume"
+           type="range"
+           min="0"
+           max="1"
+           step="0.01"
+           value="0.3"
+           aria-label="Volume da música">
+
+</div>
+
+<audio id="backgroundMusic" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Cursor glow */
+const glow = document.getElementById("cursorGlow");
+
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+
+document.addEventListener("mousemove", (event) => {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+
+    glow.style.left = mouseX + "px";
+    glow.style.top = mouseY + "px";
+});
+
+/* Partículas do cursor */
+let lastParticle = 0;
+
+document.addEventListener("mousemove", (event) => {
+    const now = Date.now();
+
+    if (now - lastParticle < 45) return;
+    lastParticle = now;
+
+    const particle = document.createElement("span");
+    particle.className = "cursor-particle";
+
+    particle.style.left = event.clientX + "px";
+    particle.style.top = event.clientY + "px";
+
+    document.body.appendChild(particle);
+
+    particle.addEventListener("animationend", () => {
+        particle.remove();
+    });
+});
+
+/* Música */
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+const musicStatus = document.getElementById("musicStatus");
+const musicVolume = document.getElementById("musicVolume");
+
+music.volume = Number(musicVolume.value);
+
+musicButton.addEventListener("click", async () => {
+    if (music.paused) {
+        try {
+            await music.play();
+            musicButton.textContent = "Ⅱ";
+            musicButton.setAttribute("aria-label", "Pausar música");
+            musicStatus.textContent = "Playing";
+        } catch {
+            musicStatus.textContent = "Não foi possível reproduzir";
+        }
+    } else {
+        music.pause();
+        musicButton.textContent = "▶";
+        musicButton.setAttribute("aria-label", "Reproduzir música");
+        musicStatus.textContent = "Paused";
+    }
+});
+
+musicVolume.addEventListener("input", () => {
+    music.volume = Number(musicVolume.value);
+});
+
+music.addEventListener("ended", () => {
+    musicButton.textContent = "▶";
+    musicStatus.textContent = "Paused";
+});
+</script>
 
 </body>
 </html>
